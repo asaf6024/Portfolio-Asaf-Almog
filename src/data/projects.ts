@@ -22,7 +22,7 @@ export const projects: Project[] = [
   {
     title: "Meshek Almog",
     description: "Family farm website with registration order management",
-    image: "https://my-portfolio-asaf.netlify.app/img/websites/almog.jpg",
+    image: "/img/websites/almog.jpg",
     liveUrl: "https://meshekalmog.co.il/",
     technologies: [
       "React JS",
@@ -39,7 +39,7 @@ export const projects: Project[] = [
   // {
   //   title: 'EasyTest',
   //   description: 'Making an appointment for a Licensing Test',
-  //   image: 'https://my-portfolio-asaf.netlify.app/img/websites/driving.png',
+  //   image: '/img/websites/driving.png',
   //   liveUrl: 'https://easy-test-israel.herokuapp.com/',
   //   sourceUrl: 'https://github.com/nir11/EasyTest',
   //   technologies: ['React JS', 'Redux', 'Bootstrap', 'Node.js', 'MongoDB', 'Google Maps'],
@@ -88,10 +88,10 @@ export const projects: Project[] = [
   {
     title: "Weather Forecast",
     description: "Weather application with real-time forecasts",
-    image: "https://my-portfolio-asaf.netlify.app/img/websites/weather.jpg",
+    image: "/img/websites/weather.jpg",
     // liveUrl: "https://weather-forecast-asaf.netlify.app/",
     sourceUrl: "https://github.com/asaf6024/Weather-Forecast",
-    technologies: ["React JS", "Redux", "Bootstrap", "AccuWeather API"],
+    technologies: ["React JS", "Redux", "Bootstrap", "Open-Meteo API"],
     period: "2021",
     type: "personal",
     video: weatherVideo,
@@ -99,7 +99,7 @@ export const projects: Project[] = [
   {
     title: "Tic Tac Toe",
     description: "A Tic Tac Toe game",
-    image: "https://my-portfolio-asaf.netlify.app/img/websites/ticTacToe.jpg",
+    image: "/img/websites/ticTacToe.jpg",
     liveUrl: "https://tictactoe-asaf.netlify.app/",
     sourceUrl: "https://github.com/asaf6024/Tic-Tac-Toe",
     technologies: ["React JS", "JavaScript", "Bootstrap"],
@@ -110,7 +110,7 @@ export const projects: Project[] = [
     title: "The Breaking Bad",
     description: "All Episodes and Characters of The Breaking Bad",
     image:
-      "https://my-portfolio-asaf.netlify.app/img/websites/breaking_bad.jpg",
+      "/img/websites/breaking_bad.jpg",
     // liveUrl: "https://the-breaking-bad-episodes.netlify.app/",
     sourceUrl: "https://github.com/asaf6024/The-Breaking-Bad",
     technologies: ["React-Redux", "JavaScript", "Bootstrap"],
@@ -121,7 +121,7 @@ export const projects: Project[] = [
   {
     title: "Spotify Playlists Globally",
     description: "Global playlist browser using Spotify API",
-    image: "https://my-portfolio-asaf.netlify.app/img/websites/spotify.JPG",
+    image: "/img/websites/spotify.JPG",
     // liveUrl: "https://spotify-platylists-asaf.netlify.app/",
     sourceUrl: "https://github.com/asaf6024/Spotify-Playlists",
     technologies: ["React JS", "Spotify APIs", "Sass", "Bootstrap"],
@@ -132,7 +132,7 @@ export const projects: Project[] = [
   // {
   //   title: "E-Commerce Demo",
   //   description: "A demo e-commerce application",
-  //   image: "https://my-portfolio-asaf.netlify.app/img/websites/ecommerce.jpg",
+  //   image: "/img/websites/ecommerce.jpg",
   //   liveUrl: "https://e-commerce-asaf.netlify.app/",
   //   sourceUrl: "https://github.com/asaf6024/E-commerce-site",
   //   technologies: ["React-Redux", "JavaScript", "mdbReact"],
@@ -142,7 +142,7 @@ export const projects: Project[] = [
   // {
   //   title: "Meme Generator",
   //   description: "Generate memes with custom text",
-  //   image: "https://my-portfolio-asaf.netlify.app/img/websites/meme.jpg",
+  //   image: "/img/websites/meme.jpg",
   //   liveUrl: "https://meme-generator-asaf.netlify.app/",
   //   sourceUrl: "https://github.com/asaf6024/Meme-Genarator",
   //   technologies: ["React JS", "CSS", "mdbReact", "REST API"],
@@ -152,7 +152,7 @@ export const projects: Project[] = [
   {
     title: "ATMs in Israel",
     description: "Find ATMs using geolocation",
-    image: "https://my-portfolio-asaf.netlify.app/img/websites/findATM.JPG",
+    image: "/img/websites/findATM.JPG",
     // liveUrl: "https://find-atm-asaf.netlify.app/",
     sourceUrl: "https://github.com/asaf6024/Find-ATM",
     technologies: ["React JS", "Material UI", "Google Autocomplete API"],
@@ -164,7 +164,7 @@ export const projects: Project[] = [
   //   title: "Styled-Components",
   //   description: "Demon of styled-components library implementation",
   //   image:
-  //     "https://my-portfolio-asaf.netlify.app/img/websites/styled-components.JPG",
+  //     "/img/websites/styled-components.JPG",
   //   liveUrl: "https://styled-component-asaf.netlify.app/",
   //   sourceUrl: "https://github.com/asaf6024/styled-components",
   //   technologies: ["styled-components", "React JS"],
@@ -174,7 +174,7 @@ export const projects: Project[] = [
   // {
   //   title: "Sass Website",
   //   description: "Website built with Sass",
-  //   image: "https://my-portfolio-asaf.netlify.app/img/websites/sass.jpg",
+  //   image: "/img/websites/sass.jpg",
   //   liveUrl: "https://my-sass-website.netlify.app/",
   //   sourceUrl: "https://github.com/asaf6024/My-Sass-Website",
   //   technologies: ["Sass", "HTML"],
@@ -184,7 +184,7 @@ export const projects: Project[] = [
   {
     title: "Company Website",
     description: "Maintenance, QA, and content updates",
-    image: "https://my-portfolio-asaf.netlify.app/img/websites/eventact.jpg",
+    image: "/img/websites/eventact.jpg",
     liveUrl: "https://eventact.com/",
     technologies: ["JavaScript", "Angular", "CSS"],
     period: "2018-2020",
@@ -193,7 +193,7 @@ export const projects: Project[] = [
   // {
   //   title: "HP Event Website",
   //   description: "Build & Maintenance",
-  //   image: "https://my-portfolio-asaf.netlify.app/img/websites/hp.jpg",
+  //   image: "/img/websites/hp.jpg",
   //   liveUrl: "https://ws.eventact.com/vipevent",
   //   technologies: ["HTML", "Bootstrap 3", "CSS"],
   //   period: "2019",
