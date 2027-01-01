@@ -22,7 +22,7 @@ export const skills: Skill[] = [
   // Web Development
   {
     name: "React JS",
-    icon: "https://my-portfolio-asaf.netlify.app/img/logos/react.png",
+    icon: "/img/logos/react.png",
     category: "web",
   },
   {
@@ -37,7 +37,7 @@ export const skills: Skill[] = [
   },
   {
     name: "Redux",
-    icon: "https://my-portfolio-asaf.netlify.app/img/logos/redux.png",
+    icon: "/img/logos/redux.png",
     category: "web",
   },
   { name: "Vite", icon: "https://vitejs.dev/logo.svg", category: "web" },
@@ -75,32 +75,32 @@ export const skills: Skill[] = [
   },
   {
     name: "JavaScript ES6",
-    icon: "https://my-portfolio-asaf.netlify.app/img/logos/js.png",
+    icon: "/img/logos/js.png",
     category: "web",
   },
   {
     name: "Node.js",
-    icon: "https://my-portfolio-asaf.netlify.app/img/logos/node.png",
+    icon: "/img/logos/node.png",
     category: "web",
   },
   // {
   //   name: "HTML 5",
-  //   icon: "https://my-portfolio-asaf.netlify.app/img/logos/html.png",
+  //   icon: "/img/logos/html.png",
   //   category: "web",
   // },
   {
     name: "CSS 3",
-    icon: "https://my-portfolio-asaf.netlify.app/img/logos/css.png",
+    icon: "/img/logos/css.png",
     category: "web",
   },
   {
     name: "SASS",
-    icon: "https://my-portfolio-asaf.netlify.app/img/logos/sass.png",
+    icon: "/img/logos/sass.png",
     category: "web",
   },
   // {
   //   name: "React Hooks",
-  //   icon: "https://my-portfolio-asaf.netlify.app/img/logos/hooks.png",
+  //   icon: "/img/logos/hooks.png",
   //   category: "web",
   // },
   {
@@ -125,7 +125,7 @@ export const skills: Skill[] = [
   },
   {
     name: "SQL Server",
-    icon: "https://my-portfolio-asaf.netlify.app/img/logos/sql.png",
+    icon: "/img/logos/sql.png",
     category: "web",
   },
 ];
