@@ -132,25 +132,38 @@
   }
 }
 
-@keyframes escalator-steps {
-  to { transform: translate(-110px, -37.4px); }
+@keyframes elevator-floors {
+  to { transform: translateY(300px); }
 }
 
-@keyframes escalator-rail {
-  to { stroke-dashoffset: 90; }
+@keyframes elevator-years {
+  to { transform: translateY(-630px); }
 }
 
-.escalator-steps {
-  animation: escalator-steps 1.4s linear infinite;
+@keyframes elevator-arrow {
+  50% { opacity: 0.25; }
 }
 
-.escalator-rail {
-  animation: escalator-rail 1.4s linear infinite;
+.elevator-floors {
+  animation: elevator-floors 2.5s linear infinite;
+}
+
+.elevator-years {
+  animation: elevator-years 10s steps(10, jump-none) infinite;
+}
+
+.elevator-arrow {
+  animation: elevator-arrow 1.25s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .escalator-steps,
-  .escalator-rail {
+  .elevator-floors,
+  .elevator-arrow {
     animation: none;
+  }
+
+  .elevator-years {
+    animation: none;
+    transform: translateY(-630px);
   }
 }
