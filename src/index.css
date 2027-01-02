@@ -145,11 +145,22 @@
 }
 
 .elevator-floors {
-  animation: elevator-floors 2.5s linear infinite;
+  animation: elevator-floors 3.5s linear infinite;
 }
 
 .elevator-years {
-  animation: elevator-years 10s steps(10, jump-none) infinite;
+  animation: elevator-years 24s steps(10, jump-none) infinite;
+}
+
+/* Each commit stays for two of the ten years, so two are on screen at a time. */
+@keyframes elevator-commit {
+  0% { opacity: 0; transform: translateY(16px); }
+  2%, 18% { opacity: 1; transform: translateY(0); }
+  20%, 100% { opacity: 0; transform: translateY(-16px); }
+}
+
+.elevator-commit {
+  animation: elevator-commit 24s ease-out infinite both;
 }
 
 .elevator-arrow {
@@ -158,8 +169,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   .elevator-floors,
-  .elevator-arrow {
+  .elevator-arrow,
+  .elevator-commit {
     animation: none;
+  }
+
+  /* Without motion, only the latest commit is shown. */
+  .elevator-commit:not(:last-child) {
+    display: none;
   }
 
   .elevator-years {
