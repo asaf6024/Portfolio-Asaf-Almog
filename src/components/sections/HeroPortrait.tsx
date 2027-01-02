@@ -42,7 +42,6 @@ export const HeroPortrait = () => (
       {[-60, 230, 520, 810].map((x) => (
         <path key={x} d={`M ${x} ${railY(x) + 20} v 240`} stroke="hsl(200 60% 85% / 0.35)" strokeWidth="3" />
       ))}
-      <path d={`M 590 ${railY(590) + 60} l 90 160`} stroke="white" strokeOpacity="0.1" strokeWidth="26" />
 
       {/* Grooved metal steps with yellow safety edges */}
       <g clipPath="url(#step-area)">
