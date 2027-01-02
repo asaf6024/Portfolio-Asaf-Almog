@@ -4,7 +4,7 @@ import { experiences } from "@/data/experience";
 
 export const Experience = () => {
   return (
-    <section id="experience" className="py-24">
+    <section id="experience" className="py-24 overflow-x-clip">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -40,13 +40,7 @@ export const Experience = () => {
                 }`}
               >
                 {/* Timeline dot */}
-                <div
-                  className={`absolute left-0 md:left-1/2 top-0 w-4 h-4 rounded-full bg-primary border-4 border-background shadow-glow ${
-                    index % 2 === 0
-                      ? "md:-translate-x-1/2"
-                      : "md:-translate-x-1/2"
-                  }`}
-                />
+                <div className="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-0 w-4 h-4 rounded-full bg-primary border-4 border-background shadow-glow" />
 
                 <div
                   className={`card-gradient border border-border rounded-xl p-6 text-left ${
