@@ -42,7 +42,7 @@ export const Navbar = () => {
       animate={{ y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "glass shadow-card" : "bg-transparent"
+        isScrolled ? "bg-background/95 backdrop-blur-md shadow-card" : "bg-transparent"
       } h-16 md:h-24`}
     >
       <div className="container mx-auto h-full flex items-center px-4">
@@ -117,7 +117,7 @@ export const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass border-t border-border mt-3"
+            className="md:hidden bg-background/95 backdrop-blur-md border-t border-border mt-3"
           >
             <nav className="container mx-auto px-4 py-4 flex flex-col gap-2">
               {navItems.map((item) => (
