@@ -1,29 +1,45 @@
-import { useEffect, useState } from "react";
-import { LayoutGroup, MotionConfig, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { MotionConfig, motion } from "framer-motion";
 import { Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Desk } from "@/components/team/Desk";
-import { rooms, taskSteps, tools, type AgentId } from "@/data/team";
+import { Envelope } from "@/components/team/Envelope";
+import { PHASE_MS, rooms, taskSteps, tools, type AgentId } from "@/data/team";
 
-export const STEP_MS = 2600;
+type Phase = keyof typeof PHASE_MS;
 
 const agents = rooms.flatMap((room) => room.agents);
 
 export const Team = () => {
   // null means the demo is not running.
   const [step, setStep] = useState<number | null>(null);
+  const [phase, setPhase] = useState<Phase>("working");
+  const office = useRef<HTMLDivElement>(null);
   const [selectedId, setSelectedId] = useState<AgentId>("dex");
 
   const current = step === null ? null : taskSteps[step];
-  const finished = step === taskSteps.length - 1;
+  const finished = step === taskSteps.length - 1 && phase === "done";
   const running = step !== null && !finished;
   const selected = agents.find((agent) => agent.id === selectedId)!;
 
   useEffect(() => {
-    if (step === null || step >= taskSteps.length - 1) return;
-    const timer = setTimeout(() => setStep(step + 1), STEP_MS);
+    if (step === null || finished) return;
+    const timer = setTimeout(() => {
+      if (phase === "flying") setPhase("working");
+      else if (phase === "working") setPhase("done");
+      else {
+        setStep(step + 1);
+        setPhase("flying");
+      }
+    }, PHASE_MS[phase]);
     return () => clearTimeout(timer);
-  }, [step]);
+  }, [step, phase, finished]);
+
+  const start = () => {
+    setStep(0);
+    // The first step starts with me, so there is no letter to wait for.
+    setPhase("working");
+  };
 
   // On small screens the active desk can be off screen or behind the status panel.
   const activeAgent = current?.agent;
@@ -51,13 +67,22 @@ export const Team = () => {
             My <span className="gradient-text">Team</span>
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            I run my own team of AI agents. Give them a task and watch it move through the office, or click an agent to meet them.
+            I run my own team of AI agents. Watch a task travel through the office, or click an agent to meet them.
           </p>
         </motion.div>
 
         <MotionConfig reducedMotion="user">
           <div className="max-w-4xl mx-auto">
-            <LayoutGroup>
+            <div ref={office} className="relative">
+              {step !== null && step > 0 && phase === "flying" && (
+                <Envelope
+                  key={step}
+                  office={office}
+                  from={taskSteps[step - 1].agent}
+                  to={taskSteps[step].agent}
+                  duration={PHASE_MS.flying}
+                />
+              )}
               <div className="grid gap-4 md:grid-cols-2">
                 {rooms.map((room) => (
                   <div key={room.name} className="office-floor rounded-xl border border-border p-3">
@@ -71,7 +96,14 @@ export const Team = () => {
                           agent={agent}
                           active={current?.agent === agent.id}
                           selected={step === null && selectedId === agent.id}
-                          bubble={current?.agent === agent.id ? current.bubble : undefined}
+                          bubble={
+                            current?.agent === agent.id && phase !== "flying"
+                              ? phase === "done" && current.done
+                                ? "Done!"
+                                : current.bubble
+                              : undefined
+                          }
+                          done={phase === "done" && current?.done}
                           onSelect={() => {
                             setStep(null);
                             setSelectedId(agent.id);
@@ -82,7 +114,7 @@ export const Team = () => {
                   </div>
                 ))}
               </div>
-            </LayoutGroup>
+            </div>
 
             {/* Stays at the bottom of the screen while the office is in view. */}
             <div className="sticky bottom-3 z-20 mt-4 flex flex-col sm:flex-row sm:items-center gap-3 rounded-xl border border-border bg-card/95 backdrop-blur p-4">
@@ -104,9 +136,9 @@ export const Team = () => {
                   </>
                 )}
               </p>
-              <Button variant="hero" onClick={() => setStep(0)} disabled={running} className="gap-2">
+              <Button variant="hero" onClick={start} disabled={running} className="gap-2">
                 {finished ? <RotateCcw className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                {finished ? "Play again" : "Give the team a task"}
+                {finished ? "Play again" : "Watch how we work"}
               </Button>
             </div>
           </div>

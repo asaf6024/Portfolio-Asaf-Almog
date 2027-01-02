@@ -68,15 +68,17 @@ export interface TaskStep {
   agent: AgentId;
   bubble: string;
   text: string;
+  /** The agent pops "Done!" when it finishes. */
+  done?: boolean;
 }
 
 export const taskSteps: TaskStep[] = [
   { agent: "me", bubble: "Add dark mode 🌙", text: "I send a request on Telegram: add dark mode to my app." },
-  { agent: "dex", bubble: "Dev team!", text: "Dex reads it and hands it to the development team." },
-  { agent: "dev-manager", bubble: "Here's the plan", text: "The dev manager writes a plan and waits for my approval." },
+  { agent: "dex", bubble: "Routing…", text: "Dex reads it and hands it to the development team.", done: true },
+  { agent: "dev-manager", bubble: "Planning…", text: "The dev manager writes a plan and waits for my approval.", done: true },
   { agent: "me", bubble: "Approved ✓", text: "I approve the plan. Nothing gets built before that." },
-  { agent: "claude-code", bubble: "Building…", text: "Claude Code builds it in the cloud and opens a pull request." },
-  { agent: "reviewer", bubble: "Looks good", text: "A separate reviewer checks the pull request." },
+  { agent: "claude-code", bubble: "Building…", text: "Claude Code builds it in the cloud and opens a pull request.", done: true },
+  { agent: "reviewer", bubble: "Reviewing…", text: "A separate reviewer checks the pull request.", done: true },
   { agent: "me", bubble: "Merged 🚀", text: "I merge it, and the new version goes live." },
 ];
 
@@ -88,3 +90,6 @@ export const tools = [
   { name: "ChatGPT", use: "Brainstorming, debugging and a second opinion." },
   { name: "Google Gemini", use: "Research and cross-checking answers." },
 ];
+
+// Each demo step: the letter flies over, the agent works, then reports back.
+export const PHASE_MS = { flying: 1100, working: 1200, done: 1100 };

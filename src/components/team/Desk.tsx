@@ -6,10 +6,11 @@ interface DeskProps {
   active: boolean;
   selected: boolean;
   bubble?: string;
+  done?: boolean;
   onSelect: () => void;
 }
 
-export const Desk = ({ agent, active, selected, bubble, onSelect }: DeskProps) => (
+export const Desk = ({ agent, active, selected, bubble, done, onSelect }: DeskProps) => (
   <button
     type="button"
     id={`desk-${agent.id}`}
@@ -25,10 +26,14 @@ export const Desk = ({ agent, active, selected, bubble, onSelect }: DeskProps) =
   >
     {bubble && (
       <motion.span
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
+        key={bubble}
+        initial={{ opacity: 0, scale: 0.4 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ type: "spring", stiffness: 400, damping: 14 }}
         aria-hidden="true"
-        className="absolute top-1 z-10 whitespace-nowrap rounded-md bg-foreground px-2 py-0.5 text-[11px] font-display text-background"
+        className={`absolute top-1 z-10 whitespace-nowrap rounded-md px-2 py-0.5 text-[11px] font-display ${
+          done ? "bg-emerald-400 font-bold text-emerald-950" : "bg-foreground text-background"
+        }`}
       >
         {bubble}
       </motion.span>
@@ -51,16 +56,6 @@ export const Desk = ({ agent, active, selected, bubble, onSelect }: DeskProps) =
       <rect x="52" y="28" width="18" height="10" rx="1" fill={active ? "#60a5fa" : "#334155"} />
       <rect x="59" y="40" width="4" height="2" fill="#111827" />
     </svg>
-    {active && (
-      <motion.span
-        layoutId="team-task"
-        aria-hidden="true"
-        className="absolute left-1 top-8 text-lg"
-        transition={{ type: "spring", stiffness: 120, damping: 18 }}
-      >
-        📨
-      </motion.span>
-    )}
     <span className="mt-1 text-xs font-display text-foreground">{agent.name}</span>
   </button>
 );
