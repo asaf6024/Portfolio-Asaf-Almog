@@ -8,6 +8,7 @@ import navLogo from "@/assets/navLogo.png";
 const navItems = [
   { label: "About Me", href: "#about" },
   { label: "Portfolio", href: "#portfolio" },
+  { label: "My Team", href: "#team" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
 ];
