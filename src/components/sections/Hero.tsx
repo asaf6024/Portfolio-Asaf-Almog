@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ChevronDown, Briefcase, BookOpen, Users, ThumbsUp, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import asafPhoto from '@/assets/asaf-photo.png';
+import { HeroPortrait } from './HeroPortrait';
 
 const highlights = [
   { icon: Briefcase, title: '4 Years of', subtitle: 'Experience' },
@@ -12,7 +12,7 @@ const highlights = [
 
 export const Hero = () => {
   return (
-    <section id="about" className="min-h-screen flex items-center justify-center relative pt-20">
+    <section id="about" className="min-h-screen flex items-center justify-center relative pt-20 overflow-x-clip">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Content */}
@@ -39,6 +39,15 @@ export const Hero = () => {
             >
               <span className="gradient-text">Asaf!</span>
             </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.45 }}
+              className="font-display text-primary text-base md:text-lg mb-4"
+            >
+              Moving up, one commit at a time.
+            </motion.p>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -116,15 +125,9 @@ export const Hero = () => {
               {/* Glow effect */}
               <div className="absolute inset-0 bg-gradient-to-b from-primary/20 to-accent/10 blur-3xl rounded-full transform scale-75 animate-pulse-glow" />
               
-              <motion.img
-                src={asafPhoto}
-                alt="Asaf Almog - Front End Developer"
-                className="relative z-10 max-h-[500px] w-auto object-contain animate-float"
-                style={{ imageRendering: 'auto', WebkitBackfaceVisibility: 'hidden' }}
-                initial={{ y: 20 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-              />
+              <div className="relative z-10">
+                <HeroPortrait />
+              </div>
             </div>
           </motion.div>
         </div>

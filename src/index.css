@@ -131,3 +131,39 @@
     box-shadow: var(--shadow-card-hover);
   }
 }
+
+@keyframes elevator-floors {
+  to { transform: translateY(300px); }
+}
+
+@keyframes elevator-years {
+  to { transform: translateY(-630px); }
+}
+
+@keyframes elevator-arrow {
+  50% { opacity: 0.25; }
+}
+
+.elevator-floors {
+  animation: elevator-floors 2.5s linear infinite;
+}
+
+.elevator-years {
+  animation: elevator-years 10s steps(10, jump-none) infinite;
+}
+
+.elevator-arrow {
+  animation: elevator-arrow 1.25s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elevator-floors,
+  .elevator-arrow {
+    animation: none;
+  }
+
+  .elevator-years {
+    animation: none;
+    transform: translateY(-630px);
+  }
+}
