@@ -1,4 +1,6 @@
+import { GitCommitHorizontal } from 'lucide-react';
 import asafPhoto from '@/assets/asaf-photo.webp';
+import { commits } from '@/data/commits';
 
 // A glass elevator going up. Coordinates are in the photo's own pixel space
 // (789x1100) with a margin around it for the cabin, so the handrail stays under
@@ -8,7 +10,8 @@ const Y = -110;
 const W = 1010;
 const H = 1210;
 const FLOOR = 300;
-const YEARS = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027];
+// Must match the duration of .elevator-years and .elevator-commit in index.css.
+const SECONDS_PER_YEAR = 2.4;
 const WINDOWS = [-80, 40, 160, 280, 400, 520, 640, 760];
 
 export const HeroPortrait = () => (
@@ -59,7 +62,7 @@ export const HeroPortrait = () => (
         <path className="elevator-arrow" d="M 600 -32 l 24 -34 l 24 34 z" fill="hsl(217 91% 60%)" />
         <g clipPath="url(#year-window)">
           <g className="elevator-years">
-            {YEARS.map((year, i) => (
+            {commits.map(({ year }, i) => (
               <text key={year} x="750" y={-29 + i * 70} textAnchor="middle" fontSize="54" className="font-display" fill="hsl(210 40% 98%)">
                 {year}
               </text>
@@ -76,5 +79,24 @@ export const HeroPortrait = () => (
       alt="Asaf Almog - Front End Developer"
       className="absolute left-[10.89%] top-[9.09%] w-[78.12%] h-[90.91%] object-contain"
     />
+
+    <ul aria-label="Career commits">
+      {commits.map(({ year, type, message }, i) => (
+        <li
+          key={year}
+          className={`elevator-commit absolute w-[37%] flex gap-1 rounded-lg border border-primary/50 bg-background/90 p-1.5 sm:p-2 font-display text-[10px] sm:text-xs leading-snug shadow-card ${
+            i % 2 === 0 ? 'left-[2%] top-[13%]' : 'right-[2%] top-[19%]'
+          }`}
+          // A negative delay puts every commit in step with the year counter from the start.
+          style={{ animationDelay: `${(i - commits.length) * SECONDS_PER_YEAR}s` }}
+        >
+          <GitCommitHorizontal className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
+          <span>
+            <span className="text-primary">{type}:</span> <span className="text-foreground">{message}</span>
+            <span className="sr-only"> ({year})</span>
+          </span>
+        </li>
+      ))}
+    </ul>
   </div>
 );
