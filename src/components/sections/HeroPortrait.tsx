@@ -15,7 +15,7 @@ const SECONDS_PER_YEAR = 2.4;
 const WINDOWS = [-80, 40, 160, 280, 400, 520, 640, 760];
 
 export const HeroPortrait = () => (
-  <div className="relative aspect-[1010/1210] w-[clamp(220px,calc((100svh-18.5rem)*0.835),min(367px,calc(100vw-2rem)))] sm:w-[clamp(220px,calc((100svh-20.5rem)*0.835),450px)] lg:w-[450px] max-[359px]:w-[clamp(220px,calc((100svh-20rem)*0.835),calc(100vw-2rem))]">
+  <div className="relative aspect-[1010/1210] w-[clamp(220px,calc((100svh-18rem)*0.835),min(367px,calc(100vw-2rem)))] sm:w-[clamp(220px,calc((100svh-20rem)*0.835),450px)] lg:w-[450px] max-[359px]:w-[clamp(220px,calc((100svh-20rem)*0.835),calc(100vw-2rem))]">
     <svg viewBox={`${X} ${Y} ${W} ${H}`} className="absolute inset-0 w-full h-full" aria-hidden="true">
       <defs>
         <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1">

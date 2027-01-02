@@ -45,18 +45,18 @@ export const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.45 }}
-              className="font-display text-primary text-base md:text-lg mb-4"
+              className="text-xl md:text-2xl text-foreground mb-2"
             >
-              Moving up, one commit at a time.
+              I'm a <span className="text-primary font-semibold">Front End Developer.</span>
             </motion.p>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.5 }}
-              className="text-xl md:text-2xl text-foreground lg:mb-6"
+              className="font-display text-primary text-base md:text-lg lg:mb-6"
             >
-              I'm a <span className="text-primary font-semibold">Front End Developer.</span>
+              Moving up, one commit at a time.
             </motion.p>
           </motion.div>
 
