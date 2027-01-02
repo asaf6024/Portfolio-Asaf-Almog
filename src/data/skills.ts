@@ -7,81 +7,60 @@ import mongodbIcon from "@/assets/mongodb.svg";
 export interface Skill {
   name: string;
   icon: string;
-  category: "web" | "libraries" | "tools" | "os" | "ai";
 }
-
-export const skillCategories = [
-  // { id: "web", label: "Web Development" },
-  // { id: "libraries", label: "Libraries & Frameworks" },
-  // { id: "tools", label: "Tools & Technologies" },
-  // { id: "ai", label: "AI Tools" },
-  // { id: "os", label: "Databases" },
-] as const;
 
 export const skills: Skill[] = [
   // Web Development
   {
     name: "React JS",
-    icon: "/img/logos/react.png",
-    category: "web",
+    icon: "/img/logos/react.png"
   },
   {
     name: "Vue.js",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",
-    category: "web",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg"
   },
   {
     name: "TypeScript ",
-    icon: TypeScriptIcon,
-    category: "web",
+    icon: TypeScriptIcon
   },
   {
     name: "Redux",
-    icon: "/img/logos/redux.png",
-    category: "web",
+    icon: "/img/logos/redux.png"
   },
-  { name: "Vite", icon: "https://vitejs.dev/logo.svg", category: "web" },
-  { name: "Next.js", icon: nextJSIcon, category: "web" },
+  { name: "Vite", icon: "https://vitejs.dev/logo.svg" },
+  { name: "Next.js", icon: nextJSIcon },
   {
     name: "Git",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-    category: "web",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
   },
   {
     name: "Claude Code",
-    icon: claudeCodeIcon,
-    category: "web",
+    icon: claudeCodeIcon
   },
   {
     name: "GitHub Copilot",
-    icon: "https://github.githubassets.com/images/modules/site/copilot/copilot.png",
-    category: "web",
+    icon: "https://github.githubassets.com/images/modules/site/copilot/copilot.png"
   },
   {
     name: "Cursor",
-    icon: "https://www.cursor.com/assets/images/logo.svg",
-    category: "web",
+    icon: "https://www.cursor.com/assets/images/logo.svg"
   },
-  { name: "Lovable", icon: "https://lovable.dev/icon.svg", category: "web" },
+  { name: "Lovable", icon: "https://lovable.dev/icon.svg" },
   {
     name: "Google Gemini",
-    icon: "https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg",
-    category: "web",
+    icon: "https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg"
   },
   {
     name: "ChatGPT",
-    icon: "https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg",
-    category: "web",
+    icon: "https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg"
   },
   {
     name: "JavaScript ES6",
-    icon: "/img/logos/js.png",
-    category: "web",
+    icon: "/img/logos/js.png"
   },
   {
     name: "Node.js",
-    icon: "/img/logos/node.png",
-    category: "web",
+    icon: "/img/logos/node.png"
   },
   // {
   //   name: "HTML 5",
@@ -90,13 +69,11 @@ export const skills: Skill[] = [
   // },
   {
     name: "CSS 3",
-    icon: "/img/logos/css.png",
-    category: "web",
+    icon: "/img/logos/css.png"
   },
   {
     name: "SASS",
-    icon: "/img/logos/sass.png",
-    category: "web",
+    icon: "/img/logos/sass.png"
   },
   // {
   //   name: "React Hooks",
@@ -105,27 +82,22 @@ export const skills: Skill[] = [
   // },
   {
     name: "GitHub",
-    icon: "https://skillicons.dev/icons?i=github&theme=dark",
-    category: "web",
+    icon: "https://skillicons.dev/icons?i=github&theme=dark"
   },
   {
     name: "npm",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg",
-    category: "web",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg"
   },
   {
     name: "yarn",
-    icon: yarnIcon,
-    category: "web",
+    icon: yarnIcon
   },
   {
     name: "MongoDB",
-    icon: mongodbIcon,
-    category: "web",
+    icon: mongodbIcon
   },
   {
     name: "SQL Server",
-    icon: "/img/logos/sql.png",
-    category: "web",
+    icon: "/img/logos/sql.png"
   },
 ];
