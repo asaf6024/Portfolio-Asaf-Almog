@@ -50,6 +50,19 @@ npm run dev
 - Click on "New codespace" to launch a new Codespace environment.
 - Edit files directly within the Codespace and commit and push your changes once you're done.
 
+## Development
+
+Requires Node.js and npm. Run these from the project root.
+
+| Task | Command |
+| --- | --- |
+| Install dependencies | `npm install` |
+| Start the dev server (http://localhost:8080) | `npm run dev` |
+| Lint | `npm run lint` |
+| Build for production | `npm run build` |
+| Build in development mode | `npm run build:dev` |
+| Preview the production build (after building) | `npm run preview` |
+
 ## What technologies are used for this project?
 
 This project is built with:
