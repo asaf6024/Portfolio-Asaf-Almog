@@ -131,3 +131,26 @@
     box-shadow: var(--shadow-card-hover);
   }
 }
+
+@keyframes escalator-steps {
+  to { transform: translate(90px, 30.6px); }
+}
+
+@keyframes escalator-rail {
+  to { stroke-dashoffset: -90; }
+}
+
+.escalator-steps {
+  animation: escalator-steps 1.4s linear infinite;
+}
+
+.escalator-rail {
+  animation: escalator-rail 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escalator-steps,
+  .escalator-rail {
+    animation: none;
+  }
+}
