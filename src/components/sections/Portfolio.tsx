@@ -20,6 +20,8 @@ const ProjectCard = ({
   index: number;
 }) => {
   const [isHovered, setIsHovered] = useState(false);
+  // The video is mounted on first hover, so it is not downloaded on page load.
+  const [wasHovered, setWasHovered] = useState(false);
   const [showDemoDialog, setShowDemoDialog] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const hasHoverMedia = !!(project.gif || project.video);
@@ -32,7 +34,10 @@ const ProjectCard = ({
         viewport={{ once: true, margin: "-50px" }}
         transition={{ duration: 0.5, delay: index * 0.1 }}
         className="group relative"
-        onMouseEnter={() => setIsHovered(true)}
+        onMouseEnter={() => {
+          setIsHovered(true);
+          setWasHovered(true);
+        }}
         onMouseLeave={() => setIsHovered(false)}
       >
         <div className="relative overflow-hidden rounded-xl card-gradient border border-border shadow-card hover:shadow-card-hover transition-all duration-500">
@@ -43,14 +48,14 @@ const ProjectCard = ({
               src={project.image}
               alt={project.title}
               className={`w-full h-full object-cover transition-all duration-500 ${
-                isHovered && hasHoverMedia
+                isHovered && project.gif && !project.video
                   ? "opacity-0 scale-110"
                   : "opacity-100 group-hover:scale-110"
               }`}
             />
 
             {/* Video - fades in on hover */}
-            {hasHoverMedia && project.video && (
+            {wasHovered && project.video && (
               <video
                 src={project.video}
                 autoPlay
@@ -64,7 +69,7 @@ const ProjectCard = ({
             )}
 
             {/* GIF - fades in on hover (if no video) */}
-            {hasHoverMedia && project.gif && !project.video && (
+            {wasHovered && project.gif && !project.video && (
               <img
                 src={project.gif}
                 alt={`${project.title} demo`}
