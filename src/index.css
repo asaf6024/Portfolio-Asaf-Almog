@@ -133,11 +133,11 @@
 }
 
 @keyframes escalator-steps {
-  to { transform: translate(90px, 30.6px); }
+  to { transform: translate(-110px, -37.4px); }
 }
 
 @keyframes escalator-rail {
-  to { stroke-dashoffset: -90; }
+  to { stroke-dashoffset: 90; }
 }
 
 .escalator-steps {
