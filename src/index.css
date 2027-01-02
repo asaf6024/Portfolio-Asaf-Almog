@@ -44,8 +44,8 @@
     --shadow-card: 0 8px 32px hsl(222 47% 3% / 0.5);
     --shadow-card-hover: 0 16px 48px hsl(222 47% 3% / 0.7);
 
-    --font-display: 'JetBrains Mono', monospace;
-    --font-body: 'Inter', sans-serif;
+    --font-display: 'JetBrains Mono Variable', monospace;
+    --font-body: 'Inter Variable', sans-serif;
 
     --sidebar-background: 222 47% 6%;
     --sidebar-foreground: 210 40% 98%;

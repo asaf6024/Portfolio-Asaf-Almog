@@ -15,8 +15,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['JetBrains Mono', 'monospace'],
-        body: ['Inter', 'sans-serif'],
+        display: ['JetBrains Mono Variable', 'monospace'],
+        body: ['Inter Variable', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
