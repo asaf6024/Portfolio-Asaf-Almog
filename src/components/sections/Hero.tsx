@@ -14,13 +14,14 @@ export const Hero = () => {
   return (
     <section id="about" className="min-h-screen flex items-center justify-center relative pt-20 overflow-x-clip">
       <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Content */}
+        {/* On mobile: greeting, photo, details. On desktop the photo sits beside both text blocks. */}
+        <div className="grid lg:grid-cols-2 gap-6 lg:gap-x-12 lg:gap-y-0 items-center">
+          {/* Greeting */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-center lg:text-left"
+            className="text-center lg:text-left lg:col-start-1 lg:row-start-1 lg:self-end"
           >
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -49,6 +50,15 @@ export const Hero = () => {
               Moving up, one commit at a time.
             </motion.p>
 
+          </motion.div>
+
+          {/* Details */}
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="order-last text-center lg:text-left lg:order-none lg:col-start-1 lg:row-start-2 lg:self-start"
+          >
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -119,7 +129,7 @@ export const Hero = () => {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="relative flex justify-center lg:justify-end"
+            className="relative flex justify-center lg:justify-end lg:col-start-2 lg:row-start-1 lg:row-span-2"
           >
             <div className="relative">
               {/* Glow effect */}
